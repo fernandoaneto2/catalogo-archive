@@ -4,5 +4,6 @@
   "private": true,
   "type": "module",
   "description": "Catálogo de aluguel ARCHIVE LSN — Drop 01",
-  "scripts": { "dev": "node server.mjs" }
+  "scripts": { "dev": "node server.mjs",
+    "fotos": "node scripts/stamp-images.mjs" }
 }

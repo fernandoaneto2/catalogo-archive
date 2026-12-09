@@ -23,7 +23,7 @@ vercel.json             rewrites (SPA) e cache
 ```
 
 ## Como...
-- **Trocar fotos:** substitua o arquivo em `public/images/` mantendo o nome (ex.: `KIM001-1.jpg`). Para mais fotos, adicione `KIM001-2.jpg` e inclua o caminho em `images` da peça (a 2ª foto aparece ao passar o mouse).
+- **Trocar fotos:** substitua o arquivo em `public/images/` mantendo o nome (ex.: `KIM001-1.jpg`) e rode `npm run fotos` (atualiza o código de versão da foto, para o navegador não mostrar a antiga). Use fotos 3:4 (ex.: 1200×1600). Para mais fotos, adicione `KIM001-2.jpg` e inclua o caminho em `images` da peça (a 2ª foto aparece ao passar o mouse).
 - **Alterar preço/disponibilidade:** edite `public/data/products.json`: `"price": 300`, `"available": false` (mostra selo INDISPONÍVEL, esmaece a foto e desativa o botão).
 - **Mudar o número do WhatsApp:** `public/js/config.js` → `WHATSAPP_NUMBER = "5511999998888"` (só dígitos, com 55 + DDD). Enquanto for `55XXXXXXXXXXX`, o WhatsApp abre sem destinatário. Troque também `INSTAGRAM_URL`.
 - **Publicar na Vercel:** suba o repositório no GitHub, importe na Vercel (o `vercel.json` já aponta `public/` como saída; sem build). Depois troque `og:image` em `index.html` por URL absoluta.
