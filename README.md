@@ -45,3 +45,17 @@ Projeto Supabase **archive-lsn** (região São Paulo). A estrutura está em `sup
 SUPABASE_URL=... SUPABASE_ANON_KEY=... ADMIN_EMAIL=... ADMIN_PASSWORD=... node scripts/importar-supabase.mjs
 ```
 (ou, com `SUPABASE_SERVICE_ROLE_KEY` no lugar do login).
+
+## Painel administrativo (`/admin`)
+Acesso privado da dona da loja: `seusite.com/admin` (em `public/admin/`, JavaScript puro, sem build). Login por e-mail e senha (Supabase Auth); só contas listadas em `admin_users` entram. `noindex` e sem cadastro público.
+
+**O que faz:** cadastrar/editar/duplicar peças (fotos com compressão automática para WebP, tamanhos e quantidades, medidas, tags), ligar e desligar a disponibilidade com "Desfazer", ações em massa, arquivar/restaurar, excluir definitivamente (exige digitar o código), categorias, drops, troca de senha e a página `/admin/ajuda` com o guia da dona. Tudo que é salvo aparece no site em segundos.
+
+**Segurança:** o painel usa só a chave pública; quem pode escrever é decidido pelas regras de acesso (RLS) do banco. A chave de serviço nunca é usada no navegador.
+
+**Criar/recuperar a conta da dona:** no Supabase → Authentication → Users → *Add user* (e-mail + senha, marcar "Auto Confirm"), depois no SQL Editor:
+```sql
+insert into public.admin_users (user_id, role)
+select id, 'owner' from auth.users where email = 'email@dela.com';
+```
+Redefinição de senha por e-mail exige configurar um SMTP próprio no Supabase (o e-mail padrão só envia para membros da equipe); até lá, a senha é trocada em **Conta** dentro do painel ou pelo Supabase.
