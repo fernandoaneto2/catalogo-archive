@@ -18,12 +18,14 @@ export function openLightbox(items, start = 0) { list = items; show(start); pane
 
 prev.addEventListener("click", () => show(i - 1));
 next.addEventListener("click", () => show(i + 1));
+const frame = el.querySelector(".lb__frame"), ZOOM = 1.8;
+const origin = (cx, cy) => { const r = frame.getBoundingClientRect(); const px = Math.min(100, Math.max(0, ((cx - r.left) / r.width) * 100)), py = Math.min(100, Math.max(0, ((cy - r.top) / r.height) * 100)); img.style.transformOrigin = `${px}% ${py}%`; };
 img.addEventListener("click", (e) => {
   zoom = !zoom; el.classList.toggle("zoomed", zoom);
-  if (zoom) { const r = img.getBoundingClientRect(); img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; img.style.transform = "scale(2.2)"; }
-  else img.style.transform = "";
+  if (zoom) { origin(e.clientX, e.clientY); img.style.transform = `scale(${ZOOM})`; } else img.style.transform = "";
 });
-img.addEventListener("mousemove", (e) => { if (!zoom) return; const r = img.getBoundingClientRect(); img.style.transformOrigin = `${Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))}% ${Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100))}%`; });
+img.addEventListener("mousemove", (e) => { if (zoom) origin(e.clientX, e.clientY); });
+img.addEventListener("touchmove", (e) => { if (zoom) { e.preventDefault(); origin(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
 document.addEventListener("keydown", (e) => { if (el.hidden) return; if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
 let x0 = null;
 el.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
