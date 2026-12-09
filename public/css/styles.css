@@ -96,8 +96,6 @@ a.u,.link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-
 
 /* ---------- listagem ---------- */
 .frame--listhead .frame__box{padding:34px 10px;text-align:center;background:var(--cream);min-height:150px;display:grid;place-items:center}
-.frame--bolsas.frame--listhead .frame__box{background:var(--paper)}
-.frame--headpieces.frame--listhead .frame__box{background:var(--paper);display:grid;place-items:center}
 .list-title{font:400 clamp(44px,11vw,120px)/1 var(--serif-d);letter-spacing:.02em;position:relative;z-index:2}
 .frame--headpieces .rings{flex-direction:row;left:0;right:0;top:50%;bottom:auto;width:auto;height:30px;transform:translateY(-50%);justify-content:space-evenly;opacity:.0}
 .catnav{display:flex;gap:20px;padding:6px var(--pad) 14px;overflow-x:auto;white-space:nowrap;font-size:11px;letter-spacing:.14em;scrollbar-width:none}

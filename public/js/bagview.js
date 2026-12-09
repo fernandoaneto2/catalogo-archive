@@ -30,7 +30,7 @@ export async function renderBag(root, { onNavigate } = {}) {
   <div class="bag-total"><span class="label">TOTAL ESTIMADO</span><span>${money(total)}</span></div>
   <p class="small muted">Valor apenas informativo. A disponibilidade e o valor final são confirmados pelo WhatsApp.</p>
   <form class="bag-form" novalidate>
-    <label class="field"><span class="label">NOME</span><input name="nome" autocomplete="given-name" placeholder="Ex.: Letícia" required value="${esc(bag.nome)}"></label>
+    <label class="field"><span class="label">NOME COMPLETO</span><input name="nome" autocomplete="name" placeholder="Ex.: Letícia Souza" required value="${esc(bag.nome)}"></label>
     <label class="field"><span class="label">DATA DO EVENTO</span><input name="data" type="date" min="${todayISO()}" required value="${esc(bag.data)}"><span class="small muted" data-echo>${bag.data ? "Data: " + dateBR(bag.data) : "Formato: DD/MM/AAAA"}</span></label>
     <p class="error" role="alert" data-error></p>
     <button class="btn btn--solid" type="submit" ${hasOff ? "disabled" : ""}>SOLICITAR ALUGUEL VIA WHATSAPP</button>
@@ -45,7 +45,7 @@ export async function renderBag(root, { onNavigate } = {}) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const nome = form.nome.value.trim(), dataISO = form.data.value;
-    if (!nome) { err.textContent = "Informe seu nome."; form.nome.focus(); return; }
+    if (nome.split(/\s+/).filter(Boolean).length < 2) { err.textContent = "Informe seu nome completo (nome e sobrenome)."; form.nome.focus(); return; }
     if (!dataISO) { err.textContent = "Informe a data do evento."; form.data.focus(); return; }
     if (!isValidFutureISO(dataISO)) { err.textContent = "A data do evento não pode ser no passado."; form.data.focus(); return; }
     err.textContent = "";

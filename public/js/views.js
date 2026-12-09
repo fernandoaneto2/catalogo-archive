@@ -126,18 +126,18 @@ export async function product({ id }) {
         ${aluguel(p.price)}
       </div>
     </div>
-    <p class="status label ${p.available ? "ok" : "off"}"><i></i>${p.available ? "DISPONÍVEL" : "INDISPONÍVEL"}${p.unique ? " · PEÇA ÚNICA" : ""}</p>
+    ${p.available ? "" : `<p class="status label off"><i></i>INDISPONÍVEL NO MOMENTO</p>`}
+    ${multi ? `<fieldset class="sizes"><legend class="label">ESCOLHA O TAMANHO</legend>${p.sizes.map((s) => `<label><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("")}</fieldset>` : ""}
     <p class="pdesc serif">${esc(p.description)}</p>
     ${p.brand ? `<p class="small">Marca: ${esc(p.brand)}</p>` : ""}
     <dl class="meas serif"><dt>Tamanho</dt><dd>${esc(p.size)}</dd>${p.measurements.map((m) => { const [k, ...v] = m.split(": "); return `<dt>${esc(k)}</dt><dd>${esc(v.join(": "))}</dd>`; }).join("")}</dl>
-    ${multi ? `<fieldset class="sizes"><legend class="label">ESCOLHA O TAMANHO</legend>${p.sizes.map((s) => `<label><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("")}</fieldset>` : ""}
     <div class="actions">
       <button class="btn btn--solid addbtn" type="button" data-add ${p.available ? "" : "disabled"}><span class="addbtn__t">${p.available ? "ADICIONAR À SACOLA" : "INDISPONÍVEL NO MOMENTO"}</span><span class="addbtn__bar" aria-hidden="true"></span></button>
       <button class="btn btn--line" type="button" data-wa-toggle aria-expanded="false" ${p.available ? "" : "disabled"}>SOLICITAR ALUGUEL VIA WHATSAPP</button>
     </div>
     <form class="quick bag-form" data-quick hidden novalidate>
       <p class="small muted">Pedido só desta peça. Para pedir várias, use “Adicionar à sacola”.</p>
-      <label class="field"><span class="label">NOME</span><input name="nome" autocomplete="given-name" placeholder="Ex.: Letícia" value="${esc(bag.nome)}"></label>
+      <label class="field"><span class="label">NOME COMPLETO</span><input name="nome" autocomplete="name" placeholder="Ex.: Letícia Souza" required value="${esc(bag.nome)}"></label>
       <label class="field"><span class="label">DATA DO EVENTO</span><input name="data" type="date" min="${todayISO()}" value="${esc(bag.data)}"><span class="small muted" data-echo>${bag.data ? "Data: " + dateBR(bag.data) : "Formato: DD/MM/AAAA"}</span></label>
       <button class="btn btn--solid" type="submit">ENVIAR PELO WHATSAPP</button>
     </form>
@@ -181,7 +181,7 @@ export async function product({ id }) {
         e.preventDefault();
         const size = chosen(); if (!size) return;
         const nome = quick.nome.value.trim(), dataISO = quick.data.value;
-        if (!nome) { msg.textContent = "Informe seu nome."; quick.nome.focus(); return; }
+        if (nome.split(/\s+/).filter(Boolean).length < 2) { msg.textContent = "Informe seu nome completo (nome e sobrenome)."; quick.nome.focus(); return; }
         if (!dataISO) { msg.textContent = "Informe a data do evento."; quick.data.focus(); return; }
         if (!isValidFutureISO(dataISO)) { msg.textContent = "A data do evento não pode ser no passado."; quick.data.focus(); return; }
         msg.textContent = "";
