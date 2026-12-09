@@ -12,8 +12,11 @@ export const WHATSAPP_NUMBER = "55XXXXXXXXXXX";
 export const INSTAGRAM_URL = "https://www.instagram.com/archivelsn";
 export const INSTAGRAM_HANDLE = "@archivelsn";
 
-// De onde o site lê as peças. Hoje é um JSON; depois pode virar um banco
-// (Supabase/Firebase) trocando apenas getProducts() em js/data.js.
+// De onde o site lê as peças: Supabase (projeto archive-lsn). A chave abaixo é a
+// chave PÚBLICA (anon): ela só enxerga o que as regras de acesso (RLS) liberam.
+// Se o Supabase não responder, o site usa o JSON de reserva abaixo.
+export const SUPABASE_URL = "https://eyrtwxctgpxeljxzdatn.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_aInJnBCuyGe9FtVbpvNzpw_PlPMChoL";
 export const PRODUCTS_URL = "/data/products.json";
 
 export const CATEGORIES = [

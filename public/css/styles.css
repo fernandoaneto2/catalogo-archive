@@ -163,6 +163,7 @@ select{background:transparent;border:0;border-bottom:1px solid var(--ink);paddin
 .sizes legend{margin-bottom:8px;padding:0}
 .sizes label{cursor:pointer}.sizes input{position:absolute;opacity:0}
 .sizes span{display:grid;place-items:center;min-width:46px;height:40px;border:1px solid rgba(17,17,17,.4);font-size:12px;letter-spacing:.1em;transition:var(--t)}
+.sizes span.off{text-decoration:line-through;opacity:.4;cursor:not-allowed}
 .sizes input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .sizes input:focus-visible+span{outline:1.5px solid var(--ink);outline-offset:3px}
 .pimgs--pins .pimg{position:relative;margin:0}

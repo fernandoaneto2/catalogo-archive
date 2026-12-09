@@ -1,14 +1,17 @@
 import { bag } from "./store.js";
 import { getProducts } from "./data.js";
 import { esc, money, todayISO, dateBR, isValidFutureISO } from "./util.js";
+import { toast } from "./ui.js";
 import { buildMessage, openWhatsapp } from "./whatsapp.js";
 
 // Renderiza a sacola (usada no painel lateral e na página /sacola).
 export async function renderBag(root, { onNavigate } = {}) {
   const all = await getProducts();
+  const gone = bag.items.filter((i) => !all.some((p) => p.id === i.id));
+  if (gone.length) { gone.forEach((i) => bag.remove(i.id)); toast("Uma peça da sua sacola não está mais disponível."); }
   const rows = bag.items.map((i) => ({ ...i, product: all.find((p) => p.id === i.id) })).filter((r) => r.product);
   const hasOff = rows.some((r) => !r.product.available);
-  const total = rows.reduce((s, r) => s + r.product.price, 0);
+  const total = rows.reduce((s, r) => s + (r.product.price || 0), 0);
 
   if (!rows.length) {
     root.innerHTML = `<div class="bag-empty"><p class="serif">Sua sacola está vazia.</p><a class="btn btn--line" href="/colecao" data-close>VER COLEÇÃO</a></div>`;
