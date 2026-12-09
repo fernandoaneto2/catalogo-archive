@@ -35,3 +35,6 @@ vercel.json             rewrites (SPA) e cache
 
 ## Painel da dona (futuro)
 `/admin` já existe como "Em breve". Para ligar a um banco (Supabase/Firebase), reescreva apenas `getProducts()` em `js/data.js` devolvendo o mesmo formato; o campo `available` já comanda selo, botão e filtro "somente disponíveis".
+
+## Banco de dados (painel admin · fase 2)
+Projeto Supabase **archive-lsn** (região São Paulo). A estrutura está em `supabase/migrations/` (tabelas, RLS, view pública `public_products`, bucket `products`). Para recriar em outro projeto, rode os arquivos em ordem no SQL Editor do Supabase. As chaves ficam em `.env.local` / variáveis da Vercel (modelo em `.env.example`).
