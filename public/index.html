@@ -26,9 +26,9 @@
 <div id="splash" aria-hidden="true"><img src="/logo.svg" alt=""></div>
 
 <header class="hdr">
-  <div class="hdr__l"><button class="hdr__btn" type="button" data-open-menu aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="label">MENU</span></button></div>
+  <div class="hdr__l"><button class="hdr__btn" type="button" data-open-menu aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="label">MENU</span></button></div>
   <a class="hdr__logo" href="/" aria-label="ARCHIVE LSN — início"><img src="/logo.svg" alt="ARCHIVE LSN"></a>
-  <div class="hdr__r"><button class="hdr__btn label" type="button" data-open-search aria-haspopup="dialog" aria-controls="search">BUSCAR</button><button class="hdr__btn label" type="button" data-open-bag aria-haspopup="dialog" aria-controls="bagpanel">SACOLA (<span data-count>0</span>)</button></div>
+  <div class="hdr__r"><button class="hdr__btn" type="button" data-open-search aria-label="Buscar" aria-haspopup="dialog" aria-controls="search"><svg class="ico-search" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.2"/></svg><span class="label">BUSCAR</span></button><button class="hdr__btn label" type="button" data-open-bag aria-haspopup="dialog" aria-controls="bagpanel">SACOLA (<span data-count>0</span>)</button></div>
 </header>
 
 <main id="app" tabindex="-1"></main>
@@ -61,7 +61,7 @@
 
 <div id="lightbox" class="panel panel--lb" role="dialog" aria-modal="true" aria-label="Fotos da peça" hidden>
   <div class="lb__top"><span class="label lb__count" aria-live="polite"></span><button class="panel__x label" type="button" data-close data-autofocus>FECHAR</button></div>
-  <div class="lb__stage"><div class="lb__frame"><img class="lb__img" alt="" draggable="false"></div></div>
+  <div class="lb__stage"><div class="lb__frame"><img class="lb__img" alt="" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></div></div>
   <button class="lb__nav lb__nav--prev" type="button" aria-label="Foto anterior">‹</button>
   <button class="lb__nav lb__nav--next" type="button" aria-label="Próxima foto">›</button>
   <p class="label lb__hint">CLIQUE NA FOTO PARA APROXIMAR</p>
