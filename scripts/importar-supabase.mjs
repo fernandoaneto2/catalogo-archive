@@ -31,7 +31,9 @@ const { products } = JSON.parse(await readFile(path.join(root, "data/products.js
 const cats = Object.fromEntries((await rest("categories?select=id,name")).map((c) => [c.name, c.id]));
 const drops = Object.fromEntries((await rest("drops?select=id,name")).map((d) => [d.name, d.id]));
 
+const only = process.env.SOMENTE ? process.env.SOMENTE.split(",") : null; // ex.: SOMENTE=KIM002,VES001
 for (const [i, p] of products.entries()) {
+  if (only && !only.includes(p.id)) continue;
   if (!cats[p.category] || !drops[p.drop]) throw new Error(`${p.id}: categoria/drop desconhecido (${p.category} / ${p.drop})`);
   const [row] = await rest("products?on_conflict=code&select=id", {
     method: "POST", prefer: "resolution=merge-duplicates,return=representation",
@@ -55,4 +57,4 @@ for (const [i, p] of products.entries()) {
   await rest("product_images", { method: "POST", body: imgs });
   console.log(`✓ ${p.id} — ${p.name} (${imgs.length} foto${imgs.length > 1 ? "s" : ""})`);
 }
-console.log(`\nImportadas ${products.length} peças.`);
+console.log(`\nImportadas ${only ? only.length : products.length} peça(s).`);
