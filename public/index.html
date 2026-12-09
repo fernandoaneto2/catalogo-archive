@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCHIVE LSN — Aluguel de roupas e acessórios · Drop 01</title>
+<meta name="description" content="ARCHIVE LSN: acervo de moda para aluguel. Peças únicas do Drop 01, reserva pelo WhatsApp.">
+<meta name="theme-color" content="#F4ECE2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARCHIVE LSN">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="ARCHIVE LSN — Drop 01">
+<meta property="og:description" content="Acervo de moda para aluguel. Peças únicas, reserva pelo WhatsApp.">
+<!-- Ao publicar, troque por URL absoluta, ex.: https://seudominio.com.br/images/drop01.jpg -->
+<meta property="og:image" content="/images/drop01.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Instrument+Serif&family=Questrial&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Ir para o conteúdo</a>
+
+<div id="splash" aria-hidden="true"><img src="/logo.svg" alt=""></div>
+
+<header class="hdr">
+  <div class="hdr__l"><button class="hdr__btn" type="button" data-open-menu aria-haspopup="dialog" aria-controls="menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="label">MENU</span></button></div>
+  <a class="hdr__logo" href="/" aria-label="ARCHIVE LSN — início"><img src="/logo.svg" alt="ARCHIVE LSN"></a>
+  <div class="hdr__r"><button class="hdr__btn label" type="button" data-open-search aria-haspopup="dialog" aria-controls="search">BUSCAR</button><button class="hdr__btn label" type="button" data-open-bag aria-haspopup="dialog" aria-controls="bagpanel">SACOLA (<span data-count>0</span>)</button></div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="ftr">
+  <div class="ftr__logo"><img src="/logo.svg" alt="ARCHIVE LSN"></div>
+  <nav class="ftr__nav label" aria-label="Rodapé"><a data-ig href="#" target="_blank" rel="noopener">INSTAGRAM</a><a data-wa href="#" target="_blank" rel="noopener">WHATSAPP</a><a href="/como-funciona">COMO FUNCIONA</a></nav>
+  <p class="label ftr__c">ARCHIVE LSN © 2026</p>
+</footer>
+
+<div id="menu" class="panel panel--menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="panel__x label" type="button" data-close><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.2" fill="none"/></svg> FECHAR</button>
+  <nav class="menu__nav" id="catlinks" aria-label="Categorias"></nav>
+  <nav class="menu__sub label" aria-label="Institucional"><a href="/como-funciona">COMO FUNCIONA O ALUGUEL</a><a data-ig href="#" target="_blank" rel="noopener">INSTAGRAM</a><a data-wa href="#" target="_blank" rel="noopener">WHATSAPP</a></nav>
+</div>
+
+<div id="bagpanel" class="panel panel--bag" role="dialog" aria-modal="true" aria-label="Sacola" hidden>
+  <div class="panel__scrim" data-close></div>
+  <aside class="panel__sheet">
+    <div class="panel__top"><h2 class="label">SACOLA (<span data-count>0</span>)</h2><button class="panel__x label" type="button" data-close>FECHAR</button></div>
+    <div class="panel__body" data-bag></div>
+    <a class="panel__more label" href="/sacola" data-close>ABRIR PÁGINA DA SACOLA</a>
+  </aside>
+</div>
+
+<div id="search" class="panel panel--search" role="dialog" aria-modal="true" aria-label="Buscar" hidden>
+  <div class="search__top"><input id="q" type="search" placeholder="BUSCAR PEÇA, CÓDIGO OU TAG" autocomplete="off" data-autofocus aria-label="Buscar"><button class="panel__x label" type="button" data-close>FECHAR</button></div>
+  <div id="results" class="grid grid--search" aria-live="polite"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem">Ative o JavaScript para ver o catálogo da ARCHIVE LSN.</p></noscript>
+</body>
+</html>

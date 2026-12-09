@@ -1,0 +1,621 @@
+{
+  "_comment": "Edite aqui preços, disponibilidade (available: true/false), fotos e textos. Veja o README.",
+  "products": [
+    {
+      "id": "KIM001",
+      "drop": "Drop 01",
+      "category": "Kimonos",
+      "name": "Kimono patchwork jacquard",
+      "tags": [
+        "Kimono",
+        "patchwork",
+        "jacquard",
+        "renda",
+        "TIG"
+      ],
+      "price": 300,
+      "description": "Kimono em patchwork de jacquard texturizado, com aplicação de renda manualmente tingida. Modelagem fluida ao corpo. Possui manga longa e forro embutido.",
+      "size": "G",
+      "sizes": [
+        "G"
+      ],
+      "measurements": [
+        "Busto: 140 cm",
+        "Comprimento: 87 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/KIM001-1.jpg",
+        "/images/KIM001-2.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "KIM002",
+      "drop": "Drop 01",
+      "category": "Kimonos",
+      "name": "Kimono bordado com franjas off-white",
+      "tags": [
+        "Kimono",
+        "bordado",
+        "franjas",
+        "off-white"
+      ],
+      "price": 230,
+      "description": "Confeccionado em tecido indiano, o kimono traz leve transparência e um rico jogo de texturas. Em modelagem oversized, ele veste de forma solta e confortável, adaptando-se a diferentes silhuetas.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [
+        "Comprimento frente: 95 cm",
+        "Comprimento costas: 118 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/KIM002-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "CON001",
+      "drop": "Drop 01",
+      "category": "Conjuntos",
+      "name": "Conjunto corset peplum + minissaia",
+      "tags": [
+        "Conjunto",
+        "corset",
+        "peplum + minissaia"
+      ],
+      "price": 320,
+      "description": "Corset: estruturado com barbatanas, bojo fixo, alças finas e anáguas laterais. Possui costas em renda com látex para melhor ajuste e fechamento em zíper. Saia: modelo mini de corte reto e cintura alta, com zíper lateral e forro fixo, sem transparência. Ambas as peças possuem renda delicada, bordados florais e aplicações de paetês.",
+      "size": "M",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Busto: 90–94 cm / Tórax: 86–90 cm",
+        "Cintura: 76–78 cm / Quadril: 96–100 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/CON001-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "CON002",
+      "drop": "Drop 01",
+      "category": "Conjuntos",
+      "name": "Conjunto camisa + short bordados",
+      "tags": [
+        "Conjunto",
+        "camisa + short",
+        "bordados"
+      ],
+      "price": 180,
+      "description": "Camisa em algodão, com decote V, mangas curtas, bolsos frontais e bordados com aplicação de miçangas. Possui fechamento frontal por botões e bainha reta. Short em algodão e linho, com cintura média e cós elástico ajustável por cordões. Possui bolsos frontais, bordados com aplicação de miçangas e acabamento em renda na bainha.",
+      "size": "M (forma grande)",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Busto: 90 cm",
+        "Cintura: 70 cm / Quadril: 98 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/CON002-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "VES001",
+      "drop": "Drop 01",
+      "category": "Vestidos",
+      "name": "Vestido curto drapeado paetê",
+      "tags": [
+        "Vestido",
+        "curto",
+        "drapeado",
+        "paetê"
+      ],
+      "price": 200,
+      "description": "Modelo tomara que caia, com modelagem ajustada ao corpo e drapeado estratégico na saia, que valoriza a cintura. Confeccionado em paetê com brilho intenso.",
+      "size": "M",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Busto: 90 cm",
+        "Cintura: 79 cm",
+        "Quadril: 100 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/VES001-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "VES002",
+      "drop": "Drop 01",
+      "category": "Vestidos",
+      "name": "Vestido curto drapeado escultural",
+      "tags": [
+        "Vestido",
+        "curto",
+        "drapeado",
+        "escultural"
+      ],
+      "price": 320,
+      "description": "Vestido mini com modelagem ajustada ao corpo e drapeado por toda a peça. Possui decote assimétrico, detalhe escultural no busto e aplicações orgânicas em relevo na parte frontal e na barra, que conta com acabamento em camadas. Acompanha forro.",
+      "size": "M",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Busto: 90 cm",
+        "Cintura: 79 cm",
+        "Quadril: 100 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/VES002-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "VES003",
+      "drop": "Drop 01",
+      "category": "Vestidos",
+      "name": "Vestido curto brilhos e babados",
+      "tags": [
+        "Vestido",
+        "curto",
+        "brilhos",
+        "babados"
+      ],
+      "price": 150,
+      "description": "Vestido curto de decote redondo e alças finas. Detalhe de aplicação de miçanga. Bainha assimétrica com babado. Fecho em zíper oculto.",
+      "size": "M",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Busto: 90 cm",
+        "Cintura: 70 cm",
+        "Quadril: 98 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/VES003-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "VES004",
+      "drop": "Drop 01",
+      "category": "Vestidos",
+      "name": "Vestido crochê bordado com capuz",
+      "tags": [
+        "Vestido",
+        "crochê",
+        "bordado",
+        "com capuz"
+      ],
+      "price": 200,
+      "description": "Vestido mini em trama de crochê metalizada, com modelagem ajustada ao corpo, decote arredondado e capuz integrado. Possui bordado de miçangas na barra e no capuz. Peça com transparência. Não acompanha forro.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": "D'oro Wear",
+      "images": [
+        "/images/VES004-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "CAL001",
+      "drop": "Drop 01",
+      "category": "Calças",
+      "name": "Calça aladim rendada preta",
+      "tags": [
+        "Calça",
+        "aladim",
+        "rendada",
+        "preta"
+      ],
+      "price": 90,
+      "description": "Calça aladim em renda floral transparente, com pernas amplas, pala larga drapeada e barras ajustadas por elástico. Cós elástico sem fecho e costuras discretas.",
+      "size": "M",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Comprimento: 111 cm",
+        "Cintura: 68 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/CAL001-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "CAL002",
+      "drop": "Drop 01",
+      "category": "Calças",
+      "name": "Calça pantalona babados preta",
+      "tags": [
+        "Calça",
+        "pantalona",
+        "babados",
+        "preta"
+      ],
+      "price": 50,
+      "description": "Calça pantalona preta com cós elástico. Possui sobreposição de babados em camadas ao longo das pernas, criando volume e movimento.",
+      "size": "P e G",
+      "sizes": [
+        "P",
+        "G"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/CAL002-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "TOP001",
+      "drop": "Drop 01",
+      "category": "Tops",
+      "name": "Top maxi paetê frente única",
+      "tags": [
+        "Top",
+        "maxi",
+        "paetê",
+        "frente única"
+      ],
+      "price": 90,
+      "description": "Top todo aplicado com paetês redondos maxi. Alças finas e fecho nas costas para ajustar da maneira que preferir. Possui forro em microtulê para melhor conforto, não tem transparência.",
+      "size": "P",
+      "sizes": [
+        "P"
+      ],
+      "measurements": [
+        "Busto: 82–86 cm",
+        "Tórax: 78–82 cm",
+        "Cintura: 70–74 cm",
+        "Quadril: 88–92 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/TOP001-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "TOP002",
+      "drop": "Drop 01",
+      "category": "Tops",
+      "name": "Corpete assimétrico rendado preto",
+      "tags": [
+        "Corpete",
+        "assimétrico",
+        "rendado",
+        "preto"
+      ],
+      "price": 70,
+      "description": "Corpete com aros confeccionado em fio com viscose. Decote coração e ombros descobertos. Barra assimétrica. Fecho nas costas com ganchos metálicos.",
+      "size": "P",
+      "sizes": [
+        "P"
+      ],
+      "measurements": [
+        "Busto: 86 cm",
+        "Cintura: 66 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/TOP002-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "TOP003",
+      "drop": "Drop 01",
+      "category": "Tops",
+      "name": "Top cortininha rendado preto",
+      "tags": [
+        "Top",
+        "cortininha",
+        "rendado",
+        "preto"
+      ],
+      "price": 50,
+      "description": "Top de biquíni cortininha preto em renda floral vazada com acabamento em relevo, alças finas de amarrar no pescoço e faixa fina abaixo do busto.",
+      "size": "M",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Busto: 93 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/TOP003-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "TOP004",
+      "drop": "Drop 01",
+      "category": "Tops",
+      "name": "Top triangular bordado",
+      "tags": [
+        "Top",
+        "triangular",
+        "bordado"
+      ],
+      "price": 80,
+      "description": "Top triangular em tom creme com alças finas e bordado texturizado de lantejoulas e miçangas em tons metálicos escuros e prateados.",
+      "size": "M",
+      "sizes": [
+        "M"
+      ],
+      "measurements": [
+        "Busto: 90 cm"
+      ],
+      "brand": null,
+      "images": [
+        "/images/TOP004-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "BOL001",
+      "drop": "Drop 01",
+      "category": "Bolsas",
+      "name": "Bolsa bordada floral palmeira",
+      "tags": [
+        "Bolsa",
+        "bordada",
+        "floral",
+        "miçangas"
+      ],
+      "price": 80,
+      "description": "Base crua com bordado de miçangas coloridas em motivo floral e de palmeira. Alça de corrente prata.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/BOL001-1.jpg",
+        "/images/BOL001-2.jpg",
+        "/images/BOL001-3.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "BOL002",
+      "drop": "Drop 01",
+      "category": "Bolsas",
+      "name": "Bolsa bordada pérola",
+      "tags": [
+        "Bolsa",
+        "bordada",
+        "pérola",
+        "drapeada"
+      ],
+      "price": 80,
+      "description": "Bolsa drapeada com bordado de cristais, pérolas e pedrarias em tom dourado.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/BOL002-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "BOL003",
+      "drop": "Drop 01",
+      "category": "Bolsas",
+      "name": "Bolsa cetim roxo com franjas de cristal",
+      "tags": [
+        "Bolsa",
+        "cetim",
+        "roxo",
+        "franjas de cristal"
+      ],
+      "price": 50,
+      "description": "Bolsa em cetim roxo com franjas de cristal e alça de corrente.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/BOL003-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "BOL004",
+      "drop": "Drop 01",
+      "category": "Bolsas",
+      "name": "Bolsa paetê marrom bronze",
+      "tags": [
+        "Bolsa",
+        "paetê",
+        "marrom",
+        "bronze"
+      ],
+      "price": 80,
+      "description": "Bolsa em paetê degradê nos tons marrom, preto e bronze.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/BOL004-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "BOL005",
+      "drop": "Drop 01",
+      "category": "Bolsas",
+      "name": "Bolsa madrepérola com alças de madeira",
+      "tags": [
+        "Bolsa",
+        "madrepérola",
+        "madeira",
+        "conchas"
+      ],
+      "price": 80,
+      "description": "Bolsa com bordado off-white e aplicação de conchas, alças de madeira e alça de corrente dourada.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/BOL005-1.jpg",
+        "/images/BOL005-2.jpg",
+        "/images/BOL005-3.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "HEA001",
+      "drop": "Drop 01",
+      "category": "Headpieces",
+      "name": "Headpiece touca de cristais e correntes prata",
+      "tags": [
+        "Headpiece",
+        "touca",
+        "cristais",
+        "correntes"
+      ],
+      "price": 150,
+      "description": "Touca de cristais e correntes prateadas.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/HEA001-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "HEA002",
+      "drop": "Drop 01",
+      "category": "Headpieces",
+      "name": "Headpiece tiara de correntes com cristais",
+      "tags": [
+        "Headpiece",
+        "tiara",
+        "correntes",
+        "cristais"
+      ],
+      "price": 60,
+      "description": "Tiara de correntes finas com cristais.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/HEA002-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "HEA003",
+      "drop": "Drop 01",
+      "category": "Headpieces",
+      "name": "Chapéu de palha",
+      "tags": [
+        "Chapéu",
+        "palha"
+      ],
+      "price": 40,
+      "description": "Chapéu de palha.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/HEA003-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
+      "id": "HEA004",
+      "drop": "Drop 01",
+      "category": "Headpieces",
+      "name": "Headpiece touca de correntes com pedras escuras",
+      "tags": [
+        "Headpiece",
+        "touca",
+        "correntes",
+        "pedras escuras"
+      ],
+      "price": 130,
+      "description": "Touca de correntes com pedras escuras.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/HEA004-1.jpg"
+      ],
+      "available": true,
+      "unique": true
+    }
+  ]
+}
