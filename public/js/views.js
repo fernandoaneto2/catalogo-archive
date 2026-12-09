@@ -33,8 +33,16 @@ export async function home() {
     html: `
 <section class="intro" aria-label="Apresentação">
   <span class="lab lab--tl label">ARCHIVE LSN</span><span class="lab lab--tr label">DROP 01</span>
-  <p class="intro__text">Uma seleção independente de peças <em>statement</em>, escolhidas especialmente para transformar a maneira como você se expressa e vive cada ocasião</p>
-  <span class="intro__cue label" aria-hidden="true">ROLE<i></i></span>
+  <div class="intro__grid">
+    <div class="intro__media">
+      <a class="intro__main" href="/produto/HEA001" aria-label="Ver HEA001"><img src="/images/HEA001-1.jpg" alt="Modelo usando headpiece de cristais e correntes" fetchpriority="high"></a>
+      <a class="intro__sub" href="/produto/TOP001" aria-label="Ver TOP001"><img src="/images/TOP001-1.jpg" alt="Modelo usando top de paetês" loading="eager"></a>
+    </div>
+    <div class="intro__copy">
+      <p class="intro__text">Uma seleção independente de peças <em>statement</em>, escolhidas especialmente para transformar a maneira como você se expressa e vive cada ocasião</p>
+      <a class="intro__cta label" href="/colecao">VER A COLEÇÃO <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
 </section>
 <div class="hero">${frame({ tl: "WELCOME", br: "", cls: "frame--hero", body: `<div class="hero__bg" style="background-image:url(/images/drop01.jpg)"></div><h1 class="hero__title">DROP 01</h1><a class="hero__cta label" href="/colecao">VER A COLEÇÃO</a>` })}</div>
 <div class="catalogo">${frame({ cls: "frame--index", body: `
