@@ -561,6 +561,31 @@
       "unique": true
     },
     {
+      "id": "HEA004",
+      "drop": "Drop 01",
+      "category": "Headpieces",
+      "name": "Headpiece touca de correntes com pedras escuras",
+      "tags": [
+        "Headpiece",
+        "touca",
+        "correntes",
+        "pedras escuras"
+      ],
+      "price": 130,
+      "description": "Touca de correntes com pedras escuras.",
+      "size": "Único",
+      "sizes": [
+        "Único"
+      ],
+      "measurements": [],
+      "brand": null,
+      "images": [
+        "/images/HEA004-1.jpg?v=ffebbaa0"
+      ],
+      "available": true,
+      "unique": true
+    },
+    {
       "id": "HEA002",
       "drop": "Drop 01",
       "category": "Headpieces",
@@ -605,31 +630,6 @@
       "images": [
         "/images/HEA003-1.jpg?v=b26a8c01",
         "/images/HEA003-2.jpg?v=82684c59"
-      ],
-      "available": true,
-      "unique": true
-    },
-    {
-      "id": "HEA004",
-      "drop": "Drop 01",
-      "category": "Headpieces",
-      "name": "Headpiece touca de correntes com pedras escuras",
-      "tags": [
-        "Headpiece",
-        "touca",
-        "correntes",
-        "pedras escuras"
-      ],
-      "price": 130,
-      "description": "Touca de correntes com pedras escuras.",
-      "size": "Único",
-      "sizes": [
-        "Único"
-      ],
-      "measurements": [],
-      "brand": null,
-      "images": [
-        "/images/HEA004-1.jpg?v=ffebbaa0"
       ],
       "available": true,
       "unique": true
