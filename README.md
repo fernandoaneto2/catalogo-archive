@@ -38,3 +38,10 @@ vercel.json             rewrites (SPA) e cache
 
 ## Banco de dados (painel admin · fase 2)
 Projeto Supabase **archive-lsn** (região São Paulo). A estrutura está em `supabase/migrations/` (tabelas, RLS, view pública `public_products`, bucket `products`). Para recriar em outro projeto, rode os arquivos em ordem no SQL Editor do Supabase. As chaves ficam em `.env.local` / variáveis da Vercel (modelo em `.env.example`).
+
+### Importar as peças para o banco
+`scripts/importar-supabase.mjs` copia `public/data/products.json` e as fotos de `public/images/` para o Supabase (pode rodar de novo; atualiza pelo código da peça):
+```bash
+SUPABASE_URL=... SUPABASE_ANON_KEY=... ADMIN_EMAIL=... ADMIN_PASSWORD=... node scripts/importar-supabase.mjs
+```
+(ou, com `SUPABASE_SERVICE_ROLE_KEY` no lugar do login).
