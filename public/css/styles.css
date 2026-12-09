@@ -5,7 +5,7 @@
   --sans:"Questrial","Helvetica Neue",Arial,sans-serif;
   --serif:"Cormorant Garamond",Georgia,serif;
   --hand:"Caveat","Nanum Pen Script",cursive;
-  --hh:56px; --bw:2px; --pad:18px; --t:.25s ease;
+  --hh:68px; --bw:2px; --pad:18px; --t:.25s ease;
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
@@ -35,14 +35,15 @@ a.u,.link{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-
 /* ---------- cabeçalho ---------- */
 .hdr{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);background:var(--cream);transition:box-shadow var(--t)}
 .hdr.scrolled{box-shadow:0 1px 0 rgba(17,17,17,.12)}
-.hdr__r{display:flex;gap:6px;font-size:10px;justify-content:flex-end}
+.hdr__r{display:flex;gap:6px;font-size:12px;justify-content:flex-end}
 .hdr__btn{display:inline-flex;align-items:center;gap:8px;padding:8px 0;white-space:nowrap}
 .hdr__btn[data-open-bag]{display:inline-block}
 .hdr__btn{min-height:44px;min-width:36px;justify-content:center}
 .hdr__btn .label{display:none}
 .hdr__btn:hover{opacity:.6}
 .hdr__logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;line-height:0}
-.hdr__logo img{height:22px;width:auto}
+.hdr__logo img{height:36px;width:auto}
+.hdr__btn svg{width:26px;height:26px}
 #app{padding-top:var(--hh);min-height:80vh;outline:0}
 .skip+#splash{position:fixed;inset:0;z-index:60;background:var(--cream);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s;cursor:pointer}
 #splash img{width:min(520px,72vw);animation:rise 1.4s ease both}
@@ -238,10 +239,11 @@ select{background:transparent;border:0;border-bottom:1px solid var(--ink);paddin
 
 /* ---------- ≥768 ---------- */
 @media(min-width:768px){
-  :root{--pad:32px;--hh:64px}
+  :root{--pad:32px;--hh:76px}
   .hdr__btn .label{display:inline}
-  .hdr__logo img{height:40px}
-  .hdr__r{gap:18px}
+  .hdr__logo img{height:48px}
+  .hdr__r{gap:20px;font-size:11px}
+  .hdr__btn svg{width:24px;height:24px}
   .frame{padding:58px 0}
   .lab--tl,.lab--tr{top:16px}.lab--bl,.lab--br{bottom:16px}
   .index{grid-template-columns:1fr 1fr;align-items:end}
@@ -311,8 +313,9 @@ input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-sea
 }
 @media(max-width:359px){
   :root{--pad:12px}
-  .hdr__logo img{height:18px}
+  .hdr__logo img{height:30px}
   .hdr__r{gap:0}
   .hdr__btn[data-open-bag]{letter-spacing:.06em;padding-left:6px}
   .hdr__btn{min-width:32px}
 }
+@media(max-width:380px){.hdr__logo img{height:30px}}
