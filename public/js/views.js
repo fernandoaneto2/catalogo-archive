@@ -127,7 +127,7 @@ export async function product({ id }) {
       </div>
     </div>
     ${p.available ? "" : `<p class="status label off"><i></i>INDISPONÍVEL NO MOMENTO</p>`}
-    ${multi ? `<fieldset class="sizes"><legend class="label">ESCOLHA O TAMANHO</legend>${p.sizes.map((s) => `<label><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("")}</fieldset>` : ""}
+    ${multi ? `<fieldset class="sizes"><legend class="label">ESCOLHA O TAMANHO</legend>${p.sizeInfo.map((s) => `<label><input type="radio" name="size" value="${esc(s.size)}" ${s.available ? "" : "disabled"}><span ${s.available ? "" : 'class="off" title="Indisponível"'}>${esc(s.size)}</span></label>`).join("")}</fieldset>` : ""}
     <p class="pdesc serif">${esc(p.description)}</p>
     ${p.brand ? `<p class="small">Marca: ${esc(p.brand)}</p>` : ""}
     <dl class="meas serif"><dt>Tamanho</dt><dd>${esc(p.size)}</dd>${p.measurements.map((m) => { const [k, ...v] = m.split(": "); return `<dt>${esc(k)}</dt><dd>${esc(v.join(": "))}</dd>`; }).join("")}</dl>
