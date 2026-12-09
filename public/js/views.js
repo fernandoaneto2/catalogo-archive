@@ -3,6 +3,7 @@ import { CATEGORIES, SIZES, WHATSAPP_NUMBER, INSTAGRAM_URL } from "./config.js";
 import { esc, money, todayISO, dateBR, isValidFutureISO } from "./util.js";
 import { buildMessage, openWhatsapp } from "./whatsapp.js";
 import { bag } from "./store.js";
+import { openLightbox } from "./lightbox.js";
 import { frame, card, aluguel, clip, pin, rings, badge, toast } from "./ui.js";
 
 const catName = (slug) => CATEGORIES.find((c) => c.slug === slug)?.name;
@@ -105,7 +106,7 @@ export async function product({ id }) {
   const p = await getProduct(id);
   if (!p) return notFound();
   const cat = p.category, multi = p.sizes.length > 1;
-  const imgs = p.images.map((src, i) => `<figure class="pimg" data-cat="${esc(cat)}"><img src="${esc(src)}" alt="${esc(p.name)}${i ? " — foto " + (i + 1) : ""}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join("");
+  const imgs = p.images.map((src, i) => `<figure class="pimg" data-i="${i}" data-cat="${esc(cat)}"><img src="${esc(src)}" alt="${esc(p.name)}${i ? " — foto " + (i + 1) : ""}" tabindex="0" role="button" aria-label="Ampliar foto ${i + 1} de ${p.images.length}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join("");
   const bagsCls = cat === "Bolsas" ? "pimgs--pins" : cat === "Headpieces" ? "pimgs--binder" : "";
 
   return {
@@ -186,6 +187,9 @@ export async function product({ id }) {
         msg.textContent = "";
         openWhatsapp(buildMessage({ nome, dataISO, items: [{ product: p, size }] }));
       });
+      const figs = [...root.querySelectorAll(".pimg img")];
+      const open = (k) => openLightbox(figs.map((f) => ({ src: f.src, alt: f.alt })), k);
+      figs.forEach((f, k) => { f.addEventListener("click", () => open(k)); f.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(k); } }); });
       const box = root.querySelector(".pimgs"), dots = root.querySelectorAll(".pdots i");
       if (dots.length) box.addEventListener("scroll", () => { const i = Math.round(box.scrollLeft / box.clientWidth); dots.forEach((d, k) => d.classList.toggle("on", k === i)); }, { passive: true });
     },
