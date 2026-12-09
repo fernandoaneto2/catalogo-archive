@@ -205,9 +205,9 @@ export function how() {
     html: `<section class="page narrow"><h1 class="page__title">COMO FUNCIONA</h1>
   <ol class="steps serif">
     <li><span class="hand">1</span><div><h2 class="label">ESCOLHA AS PEÇAS</h2><p>Navegue pelo Drop 01 e adicione à sacola as peças que quiser. Cada peça é única: há apenas um exemplar.</p></div></li>
-    <li><span class="hand">2</span><div><h2 class="label">SOLICITE PELO WHATSAPP</h2><p>Informe seu nome e a data do evento. Abrimos uma mensagem pronta para a ARCHIVE LSN, sem pagamento online.</p></div></li>
-    <li><span class="hand">3</span><div><h2 class="label">CONFIRMAMOS A DISPONIBILIDADE</h2><p>Respondemos pelo WhatsApp confirmando se as peças estão livres na sua data e combinando valores e prazos. <em>[texto editável]</em></p></div></li>
-    <li><span class="hand">4</span><div><h2 class="label">RETIRADA E DEVOLUÇÃO</h2><p>Combinamos o local e o horário de retirada e a data de devolução da peça. <em>[texto editável]</em></p></div></li>
+    <li><span class="hand">2</span><div><h2 class="label">SOLICITE PELO WHATSAPP</h2><p>Informe seu nome e a data do evento. Abrimos uma mensagem pronta para a ARCHIVE LSN.</p></div></li>
+    <li><span class="hand">3</span><div><h2 class="label">CONFIRMAMOS A DISPONIBILIDADE</h2><p>Respondemos pelo WhatsApp confirmando se as peças estão livres na sua data e combinando valores e prazos.</p></div></li>
+    <li><span class="hand">4</span><div><h2 class="label">RETIRADA E DEVOLUÇÃO</h2><p>Combinamos o local e o horário de retirada e a data de devolução da peça.</p></div></li>
   </ol>
   <a class="btn btn--line" href="/colecao">VER A COLEÇÃO</a></section>` };
 }

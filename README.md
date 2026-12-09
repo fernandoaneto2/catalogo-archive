@@ -31,7 +31,6 @@ vercel.json             rewrites (SPA) e cache
 ## Pendências a confirmar com a loja
 - Número do WhatsApp e @ do Instagram (placeholders).
 - Códigos, nomes e descrições de **BOL001–005** e **HEA001–004** são provisórios (o PDF não os traz).
-- Textos de retirada/devolução em "Como funciona" estão marcados como `[texto editável]`.
 - O logo é o recorte do PDF (raster dentro do SVG); troque por vetor quando houver.
 
 ## Painel da dona (futuro)
