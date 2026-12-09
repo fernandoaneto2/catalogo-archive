@@ -48,7 +48,7 @@ for (const [i, p] of products.entries()) {
   for (const [n, src] of p.images.entries()) {
     const file = await readFile(path.join(root, src.split("?")[0]));
     const sp = `${p.id}/${p.id}-${n + 1}.jpg`;
-    const r = await fetch(`${URL_}/storage/v1/object/products/${sp}`, { method: "POST", headers: H({ "Content-Type": "image/jpeg", "x-upsert": "true", "cache-control": "max-age=31536000" }), body: file });
+    const r = await fetch(`${URL_}/storage/v1/object/products/${sp}`, { method: "POST", headers: H({ "Content-Type": "image/jpeg", "x-upsert": "true", "cache-control": "max-age=300" }), body: file });
     if (!r.ok) throw new Error(`upload ${sp}: ${r.status} ${await r.text()}`);
     imgs.push({ product_id: row.id, storage_path: sp, alt: p.name, sort_order: n });
   }
