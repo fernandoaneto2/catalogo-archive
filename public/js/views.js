@@ -204,10 +204,10 @@ export function how() {
   return { title: "Como funciona o aluguel — ARCHIVE LSN", description: "Como alugar na ARCHIVE LSN: reserva pelo WhatsApp, confirmação de disponibilidade, retirada e devolução.",
     html: `<section class="page narrow"><h1 class="page__title">COMO FUNCIONA</h1>
   <ol class="steps serif">
-    <li><span class="hand">1</span><div><h2 class="label">ESCOLHA AS PEÇAS</h2><p>Navegue pelo Drop 01 e adicione à sacola as peças que quiser. Cada peça é única: há apenas um exemplar.</p></div></li>
-    <li><span class="hand">2</span><div><h2 class="label">SOLICITE PELO WHATSAPP</h2><p>Informe seu nome e a data do evento. Abrimos uma mensagem pronta para a ARCHIVE LSN.</p></div></li>
-    <li><span class="hand">3</span><div><h2 class="label">CONFIRMAMOS A DISPONIBILIDADE</h2><p>Respondemos pelo WhatsApp confirmando se as peças estão livres na sua data e combinando valores e prazos.</p></div></li>
-    <li><span class="hand">4</span><div><h2 class="label">RETIRADA E DEVOLUÇÃO</h2><p>Combinamos o local e o horário de retirada e a data de devolução da peça.</p></div></li>
+    <li><span class="hand">1</span><div><h2 class="label">ESCOLHA AS SUAS PEÇAS</h2><p>Explore o DROP 01 e adicione à sacola as peças que despertarem o seu interesse.</p></div></li>
+    <li><span class="hand">2</span><div><h2 class="label">SOLICITE A SUA RESERVA</h2><p>Ao finalizar a seleção, informe o seu nome e a data do evento. Você será direcionada ao WhatsApp da ARCHIVE LSN para dar continuidade à solicitação.</p></div></li>
+    <li><span class="hand">3</span><div><h2 class="label">CONFIRMAÇÃO DE DISPONIBILIDADE</h2><p>Verificaremos a disponibilidade das peças para a data desejada e entraremos em contato para confirmar os valores e as condições da locação.</p></div></li>
+    <li><span class="hand">4</span><div><h2 class="label">RETIRADA E DEVOLUÇÃO</h2><p>Com a sua reserva confirmada mediante o pagamento, combinaremos os detalhes de retirada e devolução.</p></div></li>
   </ol>
   <a class="btn btn--line" href="/colecao">VER A COLEÇÃO</a></section>` };
 }
