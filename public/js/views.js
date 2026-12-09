@@ -31,6 +31,11 @@ export async function home() {
     title: "ARCHIVE LSN — Aluguel de roupas e acessórios · Drop 01",
     description: "ARCHIVE LSN: acervo de moda para aluguel. Kimonos, conjuntos, vestidos, calças, tops, bolsas e headpieces do Drop 01. Peças únicas, reserva pelo WhatsApp.",
     html: `
+<section class="intro" aria-label="Apresentação">
+  <span class="lab lab--tl label">ARCHIVE LSN</span><span class="lab lab--tr label">DROP 01</span>
+  <p class="intro__text">Uma seleção independente de peças <em>statement</em>, escolhidas especialmente para transformar a maneira como você se expressa e vive cada ocasião</p>
+  <span class="intro__cue label" aria-hidden="true">ROLE<i></i></span>
+</section>
 <div class="hero">${frame({ tl: "WELCOME", br: "", cls: "frame--hero", body: `<div class="hero__bg" style="background-image:url(/images/drop01.jpg)"></div><h1 class="hero__title">DROP 01</h1><a class="hero__cta label" href="/colecao">VER A COLEÇÃO</a>` })}</div>
 <div class="catalogo">${frame({ cls: "frame--index", body: `
   <div class="index"><img class="index__img" src="/images/catalogo-modelo.jpg" alt="Kimono patchwork jacquard" loading="lazy">
