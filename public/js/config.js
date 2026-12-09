@@ -4,13 +4,13 @@
 export const STORE_NAME = "ARCHIVE LSN";
 
 // Número do WhatsApp da loja: código do país + DDD + número, só dígitos.
-// Ex.: "5511999998888". Enquanto estiver "55XXXXXXXXXXX", o WhatsApp abre
+// Ex.: "5511999998888". Se o número ficar inválido, o WhatsApp abre
 // sem destinatário (útil para testar a mensagem).
-export const WHATSAPP_NUMBER = "55XXXXXXXXXXX";
+export const WHATSAPP_NUMBER = "5583999735746";
 
-// Troque pelo perfil real da loja.
-export const INSTAGRAM_URL = "https://www.instagram.com/archivelsn";
-export const INSTAGRAM_HANDLE = "@archivelsn";
+// Perfil oficial da loja.
+export const INSTAGRAM_URL = "https://www.instagram.com/archive.lsn";
+export const INSTAGRAM_HANDLE = "@archive.lsn";
 
 // De onde o site lê as peças: Supabase (projeto archive-lsn). A chave abaixo é a
 // chave PÚBLICA (anon): ela só enxerga o que as regras de acesso (RLS) liberam.
