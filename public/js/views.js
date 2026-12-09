@@ -1,6 +1,7 @@
 import { getProducts, getProduct } from "./data.js";
 import { CATEGORIES, SIZES, WHATSAPP_NUMBER, INSTAGRAM_URL } from "./config.js";
-import { esc, money } from "./util.js";
+import { esc, money, todayISO, dateBR, isValidFutureISO } from "./util.js";
+import { buildMessage, openWhatsapp } from "./whatsapp.js";
 import { bag } from "./store.js";
 import { frame, card, aluguel, clip, pin, rings, badge, toast } from "./ui.js";
 
@@ -129,18 +130,61 @@ export async function product({ id }) {
     ${p.brand ? `<p class="small">Marca: ${esc(p.brand)}</p>` : ""}
     <dl class="meas serif"><dt>Tamanho</dt><dd>${esc(p.size)}</dd>${p.measurements.map((m) => { const [k, ...v] = m.split(": "); return `<dt>${esc(k)}</dt><dd>${esc(v.join(": "))}</dd>`; }).join("")}</dl>
     ${multi ? `<fieldset class="sizes"><legend class="label">ESCOLHA O TAMANHO</legend>${p.sizes.map((s) => `<label><input type="radio" name="size" value="${esc(s)}"><span>${esc(s)}</span></label>`).join("")}</fieldset>` : ""}
-    <button class="btn btn--solid" type="button" data-add ${p.available ? "" : "disabled"}>${p.available ? "ADICIONAR À SACOLA" : "INDISPONÍVEL NO MOMENTO"}</button>
+    <div class="actions">
+      <button class="btn btn--solid addbtn" type="button" data-add ${p.available ? "" : "disabled"}><span class="addbtn__t">${p.available ? "ADICIONAR À SACOLA" : "INDISPONÍVEL NO MOMENTO"}</span><span class="addbtn__bar" aria-hidden="true"></span></button>
+      <button class="btn btn--line" type="button" data-wa-toggle aria-expanded="false" ${p.available ? "" : "disabled"}>SOLICITAR ALUGUEL VIA WHATSAPP</button>
+    </div>
+    <form class="quick bag-form" data-quick hidden novalidate>
+      <p class="small muted">Pedido só desta peça. Para pedir várias, use “Adicionar à sacola”.</p>
+      <label class="field"><span class="label">NOME</span><input name="nome" autocomplete="given-name" placeholder="Ex.: Letícia" value="${esc(bag.nome)}"></label>
+      <label class="field"><span class="label">DATA DO EVENTO</span><input name="data" type="date" min="${todayISO()}" value="${esc(bag.data)}"><span class="small muted" data-echo>${bag.data ? "Data: " + dateBR(bag.data) : "Formato: DD/MM/AAAA"}</span></label>
+      <button class="btn btn--solid" type="submit">ENVIAR PELO WHATSAPP</button>
+    </form>
     <p class="error" role="alert" data-msg></p>
   </div></div>
 </article>`,
     mount(root, { openBag }) {
-      const msg = root.querySelector("[data-msg]");
-      root.querySelector("[data-add]").addEventListener("click", () => {
+      const msg = root.querySelector("[data-msg]"), addBtn = root.querySelector("[data-add]"), label = addBtn.querySelector(".addbtn__t");
+      const chosen = () => {
+        if (!multi) return p.sizes[0];
+        const v = root.querySelector('input[name="size"]:checked')?.value;
+        if (!v) msg.textContent = "Escolha o tamanho antes de continuar.";
+        return v;
+      };
+      const fly = () => {
+        const from = addBtn.getBoundingClientRect(), to = document.querySelector("[data-open-bag]").getBoundingClientRect();
+        const c = document.createElement("img"); c.src = p.images[0]; c.alt = "";
+        Object.assign(c.style, { position: "fixed", left: from.left + from.width / 2 - 36 + "px", top: from.top + from.height / 2 - 48 + "px", width: "72px", height: "96px", objectFit: "cover", zIndex: 70, pointerEvents: "none", boxShadow: "0 2px 10px rgba(0,0,0,.25)" });
+        document.body.append(c);
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        return c.animate([{ transform: "scale(1)", opacity: 1 }, { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 60}px) scale(.7)`, opacity: 1, offset: 0.5 }, { transform: `translate(${dx}px,${dy}px) scale(.08)`, opacity: 0.3 }], { duration: 800, easing: "cubic-bezier(.45,0,.55,1)" }).finished.then(() => c.remove());
+      };
+      let busy = false;
+      addBtn.addEventListener("click", async () => {
+        if (busy) return; msg.textContent = "";
+        const size = chosen(); if (!size) return;
+        if (bag.has(p.id)) { msg.textContent = "Esta peça já está na sua sacola."; toast("Esta peça já está na sua sacola"); return; }
+        busy = true; addBtn.classList.add("is-adding"); label.textContent = "ADICIONANDO…";
+        await fly();
+        bag.add(p.id, size);
+        const cnt = document.querySelector(".hdr [data-count]").parentElement; cnt.classList.remove("bump"); void cnt.offsetWidth; cnt.classList.add("bump");
+        addBtn.classList.remove("is-adding"); addBtn.classList.add("is-done"); label.textContent = "ADICIONADA ✓";
+        setTimeout(() => { openBag(); }, 500);
+        setTimeout(() => { addBtn.classList.remove("is-done"); label.textContent = "ADICIONAR À SACOLA"; busy = false; }, 1600);
+      });
+      const quick = root.querySelector("[data-quick]"), tog = root.querySelector("[data-wa-toggle]");
+      tog.addEventListener("click", () => { msg.textContent = ""; if (quick.hidden && !chosen()) return; quick.hidden = !quick.hidden; tog.setAttribute("aria-expanded", String(!quick.hidden)); if (!quick.hidden) quick.nome.focus(); });
+      quick.data.addEventListener("input", () => { bag.setField("data", quick.data.value); quick.querySelector("[data-echo]").textContent = quick.data.value ? "Data: " + dateBR(quick.data.value) : "Formato: DD/MM/AAAA"; });
+      quick.nome.addEventListener("input", () => bag.setField("nome", quick.nome.value));
+      quick.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const size = chosen(); if (!size) return;
+        const nome = quick.nome.value.trim(), dataISO = quick.data.value;
+        if (!nome) { msg.textContent = "Informe seu nome."; quick.nome.focus(); return; }
+        if (!dataISO) { msg.textContent = "Informe a data do evento."; quick.data.focus(); return; }
+        if (!isValidFutureISO(dataISO)) { msg.textContent = "A data do evento não pode ser no passado."; quick.data.focus(); return; }
         msg.textContent = "";
-        let size = p.sizes[0];
-        if (multi) { size = root.querySelector('input[name="size"]:checked')?.value; if (!size) { msg.textContent = "Escolha o tamanho antes de adicionar."; return; } }
-        if (bag.add(p.id, size) === "duplicate") { msg.textContent = "Esta peça já está na sua sacola."; toast("Esta peça já está na sua sacola"); return; }
-        openBag();
+        openWhatsapp(buildMessage({ nome, dataISO, items: [{ product: p, size }] }));
       });
       const box = root.querySelector(".pimgs"), dots = root.querySelectorAll(".pdots i");
       if (dots.length) box.addEventListener("scroll", () => { const i = Math.round(box.scrollLeft / box.clientWidth); dots.forEach((d, k) => d.classList.toggle("on", k === i)); }, { passive: true });

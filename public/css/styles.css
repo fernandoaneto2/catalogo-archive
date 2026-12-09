@@ -262,3 +262,15 @@ select{background:transparent;border:0;border-bottom:1px solid var(--ink);paddin
   .pimgs--binder .pimg:first-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- animação de adicionar ---------- */
+.actions{display:grid;gap:10px}
+.addbtn{position:relative;overflow:hidden}
+.addbtn__bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--cream)}
+.addbtn.is-adding .addbtn__bar{animation:fill .8s linear forwards}
+.addbtn.is-adding .addbtn__t::after{content:"";display:inline-block;width:10px;height:10px;margin-left:10px;border:1.5px solid var(--cream);border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-1px}
+.addbtn.is-done{background:var(--sage);border-color:var(--sage);color:var(--ink)}
+@keyframes fill{to{width:100%}}@keyframes spin{to{transform:rotate(360deg)}}
+.bump{display:inline-block;animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.35)}}
+.quick{padding:16px;border:1px solid rgba(17,17,17,.25);margin-top:0}
