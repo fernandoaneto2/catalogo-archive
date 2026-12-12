@@ -12,6 +12,9 @@ export const WHATSAPP_NUMBER = "5583999735746";
 export const INSTAGRAM_URL = "https://www.instagram.com/archive.lsn";
 export const INSTAGRAM_HANDLE = "@archive.lsn";
 
+// Endereço oficial do site (usado em canonical, sitemap e dados estruturados).
+export const SITE_URL = "https://archivelsn.com.br";
+
 // De onde o site lê as peças: Supabase (projeto archive-lsn). A chave abaixo é a
 // chave PÚBLICA (anon): ela só enxerga o que as regras de acesso (RLS) liberam.
 // Se o Supabase não responder, o site usa o JSON de reserva abaixo.

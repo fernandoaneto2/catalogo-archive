@@ -1,4 +1,4 @@
-import { CATEGORIES, WHATSAPP_NUMBER, INSTAGRAM_URL } from "./config.js";
+import { CATEGORIES, WHATSAPP_NUMBER, INSTAGRAM_URL, SITE_URL } from "./config.js";
 import { getProducts } from "./data.js";
 import { bag } from "./store.js";
 import { makePanel, card, icon } from "./ui.js";
@@ -8,6 +8,15 @@ import * as V from "./views.js";
 
 const $ = (s) => document.querySelector(s);
 const app = $("#app"), metaDesc = $('meta[name="description"]');
+const head = (sel, make) => document.head.querySelector(sel) || document.head.appendChild(make());
+const el = (tag, attrs) => Object.assign(document.createElement(tag), attrs);
+const canonical = head('link[rel="canonical"]', () => el("link", { rel: "canonical" }));
+const ogUrl = head('meta[property="og:url"]', () => el("meta", { content: "" }));
+const ogTitle = head('meta[property="og:title"]', () => el("meta"));
+const ogDesc = head('meta[property="og:description"]', () => el("meta"));
+const ogImg = head('meta[property="og:image"]', () => el("meta"));
+const robots = head('meta[name="robots"]', () => Object.assign(el("meta"), { name: "robots" }));
+const ld = head("script#ld-route", () => el("script", { id: "ld-route", type: "application/ld+json" }));
 
 /* ---- painéis ---- */
 const menu = makePanel($("#menu"));
@@ -52,6 +61,12 @@ async function render() {
   }
   if (my !== token) return;
   document.title = view.title; metaDesc.content = view.description || "";
+  canonical.href = SITE_URL + (location.pathname === "/" ? "/" : location.pathname.replace(/\/+$/, ""));
+  ogUrl.setAttribute("content", canonical.href);
+  ogTitle.setAttribute("content", view.title); ogDesc.setAttribute("content", view.description || "");
+  ogImg.setAttribute("content", view.image ? (view.image.startsWith("http") ? view.image : SITE_URL + view.image) : SITE_URL + "/images/drop01.jpg");
+  robots.setAttribute("content", view.noindex ? "noindex,follow" : "index,follow,max-image-preview:large");
+  ld.textContent = view.jsonld ? JSON.stringify(view.jsonld) : "";
   app.innerHTML = view.html;
   window.scrollTo(0, 0);
   view.mount?.(app, { openBag: bagPanel.open });

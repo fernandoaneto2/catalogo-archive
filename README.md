@@ -59,3 +59,6 @@ insert into public.admin_users (user_id, role)
 select id, 'owner' from auth.users where email = 'email@dela.com';
 ```
 Redefinição de senha por e-mail exige configurar um SMTP próprio no Supabase (o e-mail padrão só envia para membros da equipe); até lá, a senha é trocada em **Conta** dentro do painel ou pelo Supabase.
+
+## Domínio e SEO
+Domínio: **archivelsn.com.br** (o `www` redireciona 308 para ele). O endereço oficial fica em `SITE_URL` (`public/js/config.js`) e também em `public/index.html`, `public/robots.txt` e `api/sitemap.js`; se o domínio mudar, troque nos quatro. O `sitemap.xml` é gerado na hora pela função `api/sitemap.js` (lê as peças visíveis do banco). Cada página define canonical, Open Graph e robots; peças levam dados estruturados `Product`; sacola, 404 e `/admin` ficam `noindex`.

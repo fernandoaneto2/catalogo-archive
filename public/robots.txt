@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /sacola
+
+Sitemap: https://archivelsn.com.br/sitemap.xml

@@ -1,5 +1,5 @@
 import { getProducts, getProduct } from "./data.js";
-import { CATEGORIES, SIZES, WHATSAPP_NUMBER, INSTAGRAM_URL } from "./config.js";
+import { CATEGORIES, SIZES, WHATSAPP_NUMBER, INSTAGRAM_URL, SITE_URL } from "./config.js";
 import { esc, money, todayISO, dateBR, isValidFutureISO } from "./util.js";
 import { buildMessage, openWhatsapp } from "./whatsapp.js";
 import { bag } from "./store.js";
@@ -124,6 +124,12 @@ export async function product({ id }) {
 
   return {
     title: `${p.name} (${p.id}) — ARCHIVE LSN`,
+    image: p.images[0],
+    jsonld: {
+      "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.id, description: p.description || p.name,
+      image: p.images, category: p.category, ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}),
+      ...(p.price != null ? { offers: { "@type": "Offer", priceCurrency: "BRL", price: p.price, availability: p.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: SITE_URL + "/produto/" + p.id } } : {}),
+    },
     description: `${p.name}. Aluguel ${money(p.price)}. ${p.description}`.slice(0, 160),
     html: `
 <article class="pdp ${p.available ? "" : "is-off"}">
@@ -211,7 +217,7 @@ export async function product({ id }) {
 
 /* ----------------------------------------------------------- OUTRAS */
 export function bagPage() {
-  return { title: "Sacola — ARCHIVE LSN", description: "Revise suas peças e solicite o aluguel pelo WhatsApp.", html: `<section class="page narrow"><h1 class="page__title">SACOLA</h1><div data-bagpage></div></section>`, mountBag: true };
+  return { noindex: true, title: "Sacola — ARCHIVE LSN", description: "Revise suas peças e solicite o aluguel pelo WhatsApp.", html: `<section class="page narrow"><h1 class="page__title">SACOLA</h1><div data-bagpage></div></section>`, mountBag: true };
 }
 export function how() {
   return { title: "Como funciona o aluguel — ARCHIVE LSN", description: "Como alugar na ARCHIVE LSN: reserva pelo WhatsApp, confirmação de disponibilidade, retirada e devolução.",
@@ -225,8 +231,8 @@ export function how() {
   <a class="btn btn--line" href="/colecao">VER A COLEÇÃO</a></section>` };
 }
 export function admin() {
-  return { title: "Área da loja — ARCHIVE LSN", description: "Área reservada.", html: `<section class="page narrow center"><h1 class="page__title">ÁREA DA LOJA</h1><p class="serif">Em breve.</p></section>` };
+  return { noindex: true, title: "Área da loja — ARCHIVE LSN", description: "Área reservada.", html: `<section class="page narrow center"><h1 class="page__title">ÁREA DA LOJA</h1><p class="serif">Em breve.</p></section>` };
 }
 export function notFound() {
-  return { title: "Página não encontrada — ARCHIVE LSN", description: "", html: `<section class="page narrow center"><h1 class="page__title">404</h1><p class="serif">Essa página não existe no acervo.</p><a class="btn btn--line" href="/">VOLTAR AO INÍCIO</a></section>` };
+  return { noindex: true, title: "Página não encontrada — ARCHIVE LSN", description: "", html: `<section class="page narrow center"><h1 class="page__title">404</h1><p class="serif">Essa página não existe no acervo.</p><a class="btn btn--line" href="/">VOLTAR AO INÍCIO</a></section>` };
 }
