@@ -95,7 +95,9 @@ $("[data-open-bag]").addEventListener("click", bagPanel.open);
 const wa = /^\d+$/.test(WHATSAPP_NUMBER) ? `https://wa.me/${WHATSAPP_NUMBER}` : "https://wa.me/";
 document.querySelectorAll("[data-wa]").forEach((a) => (a.href = wa));
 document.querySelectorAll("[data-ig]").forEach((a) => (a.href = INSTAGRAM_URL));
-$("#catlinks").innerHTML = CATEGORIES.map((c) => `<a href="/colecao/${c.slug}">${c.name.toUpperCase()}</a>`).join("") + `<a href="/colecao" class="all">VER TUDO</a>`;
+const renderCatLinks = () => ($("#catlinks").innerHTML = CATEGORIES.map((c) => `<a href="/colecao/${c.slug}">${c.name.toUpperCase()}</a>`).join("") + `<a href="/colecao" class="all">VER TUDO</a>`);
+renderCatLinks();
+getProducts().then(renderCatLinks).catch(() => {});
 
 /* ---- cabeçalho ---- */
 const hdr = $(".hdr");

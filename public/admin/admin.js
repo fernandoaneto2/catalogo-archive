@@ -195,7 +195,8 @@ async function pecasView() {
     <div class="bar"><div class="row"><select id="fo" aria-label="Ordenar" style="width:auto">${[["recentes", "Mais recentes"], ["codigo", "Código"], ["nome", "Nome"], ["preco", "Preço"], ["ordem", "Ordem no site (com setas)"]].map(([v, t]) => `<option value="${v}" ${F.sort === v ? "selected" : ""}>${t}</option>`).join("")}</select><span class="muted small" id="cnt"></span></div>
       <div class="seg" role="group" aria-label="Visualização"><button data-v="grid" aria-pressed="${F.view === "grid"}">Grade</button><button data-v="list" aria-pressed="${F.view === "list"}">Lista</button></div></div>
     <div id="list"></div><div id="bulk"></div>`, "/admin/pecas");
-  const bind = (id, k) => ($(id).oninput = $(id).onchange = (e) => { F[k] = e.target.value; drawList(); });
+  // campo de busca: só "input" (o "change" ao sair do campo redesenhava a lista e engolia o primeiro toque em MAIS ⋯)
+  const bind = (id, k) => { const h = (e) => { F[k] = e.target.value; drawList(); }; $(id).oninput = h; if ($(id).tagName === "SELECT") $(id).onchange = h; };
   bind("#fq", "q"); bind("#fc", "cat"); bind("#fd", "drop"); bind("#fs", "status"); bind("#fz", "size"); bind("#fo", "sort");
   $$("[data-v]").forEach((b) => (b.onclick = () => { F.view = b.dataset.v; localStorage.setItem("archivelsn:admin:view", F.view); $$("[data-v]").forEach((x) => x.setAttribute("aria-pressed", x === b)); drawList(); }));
   drawList();
