@@ -172,3 +172,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-off
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .filters>*{min-width:0}.bar .row{min-width:0;max-width:100%}.bar select{max-width:100%}
 .pc__name,.pc__meta{overflow-wrap:anywhere}
+.ord{display:inline-flex;gap:4px}
+.ord .btn{min-width:40px;padding-inline:10px}
+.ord .btn:disabled{opacity:.35}

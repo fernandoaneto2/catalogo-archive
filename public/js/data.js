@@ -29,7 +29,10 @@ async function load() {
     if (!r.ok) throw new Error(r.status);
     const rows = await r.json();
     if (!Array.isArray(rows)) throw new Error("resposta inesperada");
-    return rows.filter((x) => x.images?.length).map(fromDb);
+    // ordem do site: primeiro a categoria (na ordem do menu), depois a ordem da peça dentro dela
+    const cat = (n) => { const i = CATEGORIES.findIndex((c) => c.name === n); return i < 0 ? 999 : i; };
+    return rows.filter((x) => x.images?.length).map(fromDb)
+      .sort((a, b) => cat(a.category) - cat(b.category) || a.order - b.order || a.id.localeCompare(b.id));
   } catch (e) {
     console.warn("[ARCHIVE LSN] Supabase indisponível, usando JSON de reserva.", e);
     const r = await fetch(PRODUCTS_URL, { cache: "no-cache" });
