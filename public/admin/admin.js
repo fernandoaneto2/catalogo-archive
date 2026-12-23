@@ -129,18 +129,42 @@ async function homeView() {
 const F = { q: "", cat: "", drop: "", status: "ativas", size: "", sort: "recentes", view: localStorage.getItem("archivelsn:admin:view") || "grid" };
 const sel = new Set();
 const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// mesma regra do site: primeiro a ordem da categoria (menu), depois a ordem da peça dentro dela
+const catOrder = (id) => S.cats.find((c) => c.id === id)?.sort_order ?? 1e6;
+const byOrder = (a, b) => catOrder(a.category_id) - catOrder(b.category_id) || a.sort_order - b.sort_order || a.code.localeCompare(b.code);
 function filtered() {
   const q = norm(F.q);
   let l = S.products.filter((p) =>
     (F.status === "ativas" ? p.status !== "archived" : F.status === "todas" || p.status === F.status) &&
     (!F.cat || p.category_id === F.cat) && (!F.drop || p.drop_id === F.drop) && (!F.size || p.sizes.some((s) => s.size === F.size)) &&
     (!q || norm(p.name + " " + p.code + " " + p.tags.join(" ")).includes(q)));
-  const cmp = { recentes: (a, b) => b.created_at.localeCompare(a.created_at), codigo: (a, b) => a.code.localeCompare(b.code), nome: (a, b) => a.name.localeCompare(b.name), preco: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), ordem: (a, b) => a.sort_order - b.sort_order }[F.sort];
+  const cmp = { recentes: (a, b) => b.created_at.localeCompare(a.created_at), codigo: (a, b) => a.code.localeCompare(b.code), nome: (a, b) => a.name.localeCompare(b.name), preco: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), ordem: byOrder }[F.sort];
   return l.sort(cmp);
 }
 const sizesTxt = (p) => p.sizes.map((s) => `${s.size}${s.quantity !== 1 ? " ×" + s.quantity : ""}${s.is_available ? "" : " (indisp.)"}`).join(", ");
 const canToggle = (p) => p.status === "available" || p.status === "unavailable";
 const toggleHtml = (p) => `<label class="sw"><input type="checkbox" data-toggle="${p.id}" ${p.status === "available" ? "checked" : ""} ${canToggle(p) ? "" : "disabled"} aria-label="Disponível: ${esc(p.name)}"><i></i><span>${p.status === "available" ? "Disponível" : p.status === "unavailable" ? "Alugada" : STATUS[p.status]}</span></label>`;
+const ordHtml = (p, l) => {
+  if (F.sort !== "ordem") return "";
+  const same = l.filter((x) => x.category_id === p.category_id), i = same.indexOf(p);
+  return `<span class="ord" role="group" aria-label="Posição no site"><button class="btn btn--sm" data-mv="${p.id}" data-dir="-1" ${i <= 0 ? "disabled" : ""} aria-label="Subir ${esc(p.code)} na ordem do site" title="Subir">▲</button><button class="btn btn--sm" data-mv="${p.id}" data-dir="1" ${i === same.length - 1 ? "disabled" : ""} aria-label="Descer ${esc(p.code)} na ordem do site" title="Descer">▼</button></span>`;
+};
+// move a peça uma posição dentro da própria categoria; renumera 1..n para nunca haver empate
+async function moveProduct(id, dir) {
+  const l = filtered(), p = S.products.find((x) => x.id === id);
+  const vis = l.filter((x) => x.category_id === p.category_id), j = vis.indexOf(p) + dir;
+  if (j < 0 || j >= vis.length) return;
+  const all = S.products.filter((x) => x.category_id === p.category_id).sort(byOrder);
+  const a = all.indexOf(p), b = all.indexOf(vis[j]);
+  [all[a], all[b]] = [all[b], all[a]];
+  const changes = all.map((x, n) => [x, n + 1]).filter(([x, n]) => x.sort_order !== n);
+  try {
+    await Promise.all(changes.map(([x, n]) => rest(`products?id=eq.${x.id}`, { method: "PATCH", body: { sort_order: n } })));
+    changes.forEach(([x, n]) => (x.sort_order = n));
+    toast(`${p.code} movida para ${dir < 0 ? "antes" : "depois"} de ${vis[j].code}.`);
+  } catch (e) { fail(e); }
+  drawList();
+}
 const menuHtml = (p) => `<span class="menu"><button class="btn btn--sm" data-menu="${p.id}" aria-haspopup="true" aria-expanded="false">MAIS ⋯</button></span>`;
 
 async function setStatus(ids, status, label) {
@@ -168,7 +192,7 @@ async function pecasView() {
       <select id="fd" aria-label="Drop">${opt(S.drops, F.drop, "Todos os drops")}</select>
       <select id="fs" aria-label="Status">${[["ativas", "Ativas"], ["available", "Disponíveis"], ["unavailable", "Alugadas"], ["hidden", "Ocultas"], ["archived", "Arquivadas"], ["todas", "Todas"]].map(([v, t]) => `<option value="${v}" ${F.status === v ? "selected" : ""}>${t}</option>`).join("")}</select>
       <select id="fz" aria-label="Tamanho">${opt(allSizes, F.size, "Todos os tamanhos")}</select></div>
-    <div class="bar"><div class="row"><select id="fo" aria-label="Ordenar" style="width:auto">${[["recentes", "Mais recentes"], ["codigo", "Código"], ["nome", "Nome"], ["preco", "Preço"], ["ordem", "Ordem personalizada"]].map(([v, t]) => `<option value="${v}" ${F.sort === v ? "selected" : ""}>${t}</option>`).join("")}</select><span class="muted small" id="cnt"></span></div>
+    <div class="bar"><div class="row"><select id="fo" aria-label="Ordenar" style="width:auto">${[["recentes", "Mais recentes"], ["codigo", "Código"], ["nome", "Nome"], ["preco", "Preço"], ["ordem", "Ordem no site (com setas)"]].map(([v, t]) => `<option value="${v}" ${F.sort === v ? "selected" : ""}>${t}</option>`).join("")}</select><span class="muted small" id="cnt"></span></div>
       <div class="seg" role="group" aria-label="Visualização"><button data-v="grid" aria-pressed="${F.view === "grid"}">Grade</button><button data-v="list" aria-pressed="${F.view === "list"}">Lista</button></div></div>
     <div id="list"></div><div id="bulk"></div>`, "/admin/pecas");
   const bind = (id, k) => ($(id).oninput = $(id).onchange = (e) => { F[k] = e.target.value; drawList(); });
@@ -186,14 +210,15 @@ function drawList() {
       <a class="pc__img" href="/admin/pecas/${p.id}" data-link>${chk(p)}${cover(p) ? `<img src="${esc(cover(p))}" alt="" loading="lazy">` : ""}</a>
       <div class="pc__body"><span class="pc__code">${esc(p.code)} · ${esc(p.category.name)} · ${esc(p.drop.name)}</span><a class="pc__name" href="/admin/pecas/${p.id}" data-link>${esc(p.name)}</a>
         <span class="pc__meta">${money(p.price)} · ${esc(sizesTxt(p))}</span><span><span class="tag tag--${p.status}">${STATUS[p.status]}</span></span>
-        <div class="pc__act">${toggleHtml(p)}${menuHtml(p)}</div></div></article>`).join("")}</div>`;
+        <div class="pc__act">${toggleHtml(p)}${ordHtml(p, l)}${menuHtml(p)}</div></div></article>`).join("")}</div>`;
   } else {
     box.innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th></th><th>Código</th><th>Nome</th><th>Categoria</th><th>Drop</th><th>Preço</th><th>Tamanhos</th><th>Status</th><th>Disp.</th><th></th></tr></thead><tbody>${l.map((p) => `<tr>
       <td><input type="checkbox" data-sel="${p.id}" ${sel.has(p.id) ? "checked" : ""} aria-label="Selecionar ${esc(p.code)}"></td><td>${cover(p) ? `<img src="${esc(cover(p))}" alt="">` : ""}</td>
       <td>${esc(p.code)}</td><td><a href="/admin/pecas/${p.id}" data-link><b>${esc(p.name)}</b></a></td><td>${esc(p.category.name)}</td><td>${esc(p.drop.name)}</td><td>${money(p.price)}</td><td>${esc(sizesTxt(p))}</td>
-      <td><span class="tag tag--${p.status}">${STATUS[p.status]}</span></td><td>${toggleHtml(p)}</td><td>${menuHtml(p)}</td></tr>`).join("")}</tbody></table></div>`;
+      <td><span class="tag tag--${p.status}">${STATUS[p.status]}</span></td><td>${toggleHtml(p)}</td><td>${ordHtml(p, l)}${menuHtml(p)}</td></tr>`).join("")}</tbody></table></div>`;
   }
   $$("[data-toggle]", box).forEach((i) => (i.onchange = () => setStatus([i.dataset.toggle], i.checked ? "available" : "unavailable", i.checked ? "Peça marcada como disponível." : "Peça marcada como indisponível.")));
+  $$("[data-mv]", box).forEach((b) => (b.onclick = () => moveProduct(b.dataset.mv, Number(b.dataset.dir))));
   $$("[data-sel]", box).forEach((i) => (i.onchange = () => { i.checked ? sel.add(i.dataset.sel) : sel.delete(i.dataset.sel); drawBulk(); }));
   $$("[data-menu]", box).forEach((b) => (b.onclick = (e) => { e.stopPropagation(); const open = b.nextElementSibling; closeMenus(); if (open) return; openMenu(b); }));
   drawBulk();
@@ -339,6 +364,11 @@ async function formView(id, dupId) {
       const price = String(f.price).trim().replace(",", ".");
       const row = { code: f.code, name: f.name.trim(), category_id: f.category_id, drop_id: f.drop_id, price: price === "" ? null : Number(price), description: f.description.trim(), tags: f.tags, measurements: f.measurements.map((m) => m.trim()).filter(Boolean), brand: f.brand.trim() || null, status: f.status, is_featured: f.is_featured, internal_notes: f.internal_notes.trim() || null };
       let pid = f.id;
+      // peça nova (ou que mudou de categoria) entra no FIM da sua categoria no site
+      if (!pid || (orig && orig.category_id !== f.category_id)) {
+        const [last] = await rest(`products?select=sort_order&category_id=eq.${f.category_id}&order=sort_order.desc&limit=1`);
+        row.sort_order = (last?.sort_order ?? 0) + 1;
+      }
       if (pid) await rest(`products?id=eq.${pid}`, { method: "PATCH", body: row });
       else { const [r] = await rest("products?select=id", { method: "POST", prefer: "return=representation", body: row }); pid = r.id; f.id = pid; }
       // tamanhos
@@ -422,6 +452,7 @@ function ajudaView() {
     <h2>Editar</h2><ul><li>Toque na peça (ou em <b>Mais → Editar</b>), mude o que precisar e salve.</li><li><b>Duplicar</b> copia os dados para cadastrar uma peça parecida mais rápido.</li></ul>
     <h2>Ocultar, arquivar e excluir</h2><ul><li><b>Oculta</b>: some do site, mas continua na lista (bom para peças ainda não lançadas).</li><li><b>Arquivar</b>: tira do site e da lista padrão, guardando tudo. Dá para restaurar depois (filtro “Arquivadas”).</li><li><b>Excluir definitivamente</b>: apaga tudo, inclusive as fotos. Exige digitar o código e não tem volta.</li></ul>
     <h2>Várias peças de uma vez</h2><ul><li>Marque as peças na lista e use a barra preta que aparece: disponível, indisponível, ocultar ou arquivar.</li></ul>
+    <h2>Ordem das peças no site</h2><ul><li>Peça nova entra sempre no <b>fim da sua categoria</b>.</li><li>Para mudar, abra <b>Peças</b>, escolha ordenar por <b>Ordem no site (com setas)</b> e use ▲ ▼ em cada peça. As categorias seguem a ordem da aba Categorias.</li></ul>
     <h2>Categorias e drops</h2><ul><li>Em <b>Categorias</b> você muda nome e ordem do menu. Em <b>Drops</b> cria o Drop 02 e liga/desliga cada drop.</li></ul></div>`, "/admin/ajuda");
 }
 const notFound = () => { shell(`<h1>Página não encontrada</h1><p style="margin:14px 0"><a class="btn" href="/admin" data-link>VOLTAR AO INÍCIO</a></p>`, ""); };
